@@ -1,0 +1,156 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 20% 99%;
+    --foreground: 213 30% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 213 30% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 213 30% 15%;
+
+    --primary: 213 93% 47%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 210 25% 95%;
+    --secondary-foreground: 213 30% 15%;
+
+    --muted: 210 20% 96%;
+    --muted-foreground: 213 15% 50%;
+
+    --accent: 199 80% 46%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 20% 90%;
+    --input: 210 20% 90%;
+    --ring: 213 93% 47%;
+
+    --radius: 0.625rem;
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 213 93% 47%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 210 25% 95%;
+    --sidebar-accent-foreground: 213 30% 15%;
+    --sidebar-border: 210 20% 90%;
+    --sidebar-ring: 213 93% 47%;
+
+    /* Custom tokens */
+    --primary-light: 213 93% 95%;
+    --primary-dark: 213 93% 35%;
+    --gradient-primary: linear-gradient(135deg, hsl(213 93% 47%), hsl(213 93% 35%));
+    --gradient-hero: linear-gradient(135deg, hsl(213 93% 47%) 0%, hsl(220 85% 55%) 50%, hsl(213 93% 35%) 100%);
+    --shadow-soft: 0 2px 20px -4px hsl(213 93% 47% / 0.15);
+    --shadow-card: 0 4px 24px -6px hsl(213 30% 15% / 0.08);
+    --shadow-elevated: 0 8px 40px -8px hsl(213 93% 47% / 0.2);
+  }
+
+  .dark {
+    --background: 213 30% 8%;
+    --foreground: 210 20% 96%;
+    --card: 213 30% 12%;
+    --card-foreground: 210 20% 96%;
+    --popover: 213 30% 12%;
+    --popover-foreground: 210 20% 96%;
+    --primary: 213 93% 55%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 213 30% 18%;
+    --secondary-foreground: 210 20% 96%;
+    --muted: 213 30% 18%;
+    --muted-foreground: 210 15% 60%;
+    --accent: 25 95% 55%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 213 30% 20%;
+    --input: 213 30% 20%;
+    --ring: 213 93% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    overflow-x: hidden;
+  }
+
+  /* 
+   * Definitive fix for Windows scrollbar/layout shift:
+   * By default, Radix removes the scrollbar and adds padding, which exposed
+   * the white body background next to the dark footer. We force the native 
+   * scrollbar to stay exactly as-is so no shifting or padding is needed.
+   */
+  html body[data-scroll-locked],
+  html[data-scroll-locked] {
+    overflow: visible !important;
+    padding-right: 0 !important;
+    margin-right: 0 !important;
+  }
+
+  body {
+    @apply bg-background text-foreground font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-primary {
+    background-image: var(--gradient-primary);
+  }
+
+  .bg-gradient-hero {
+    background-image: var(--gradient-hero);
+  }
+
+  .shadow-soft {
+    box-shadow: var(--shadow-soft);
+  }
+
+  .shadow-card {
+    box-shadow: var(--shadow-card);
+  }
+
+  .shadow-elevated {
+    box-shadow: var(--shadow-elevated);
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300;
+  }
+  .hover-lift:hover {
+    @apply -translate-y-1;
+    box-shadow: var(--shadow-elevated);
+  }
+
+}
+
+@keyframes typewriter-cursor {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+.typewriter-cursor {
+  animation: typewriter-cursor 0.8s ease-in-out infinite;
+}
